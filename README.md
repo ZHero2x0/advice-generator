@@ -1,6 +1,4 @@
-# [Project Name]
-
-Advice generator
+# Advice generator
 
 ## Features
 
