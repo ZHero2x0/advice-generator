@@ -2,6 +2,8 @@
     padding: 0;
     margin: 0;
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
 
 :root {
@@ -11,6 +13,10 @@
     --blue-900: hsl(217, 19%, 24%);
     --blue-950: hsl(218, 23%, 16%);
     --space-md: 1.5625rem;
+}
+
+body {
+    overflow: hidden;
 }
 
 .container {
@@ -33,7 +39,7 @@ main {
     gap: var(--space-md);
     background: var(--blue-900);
     border-radius: 0.9375rem;
-    padding: var(--space-md);
+    padding: 40px 32px 64px;
     padding-block-end: 70px;
     position: relative;
 }
@@ -69,20 +75,32 @@ h1 {
 }
 
 button {
+    width: 64px;
+    height: 64px;
     background-color: var(--green-300);
     border-radius: 50%;
     padding: 1.25rem;
     border: none;
     outline: none;
-    top: 90%;
     position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, 50%);
     cursor: pointer;
     transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
+button:focus-visible {
+    outline: 2px solid var(--blue-200);
+    outline-offset: 3px;
+}
+
 button:hover{
     box-shadow: 0 0 var(--space-md) var(--green-300);
-    transform: scale(1.1);
+    transform: translate(-50%, 50%) scale(1.1);
+}
+
+button:hover img {
     animation: spin 5s linear infinite;
 }
 
@@ -91,13 +109,9 @@ button:hover.stop-spin {
 }
 
 @keyframes spin {
-    from {
-        transform: rotate(0deg);
-    }
     to {
         transform: rotate(360deg);
-    }
-    
+    }   
 }
 
 button:disabled {

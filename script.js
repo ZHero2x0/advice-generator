@@ -3,8 +3,13 @@ const advice = document.querySelector('#advice');
 const adviceText = document.querySelector('#advice span');
 const button = document.querySelector('button');
 
+let userClicked = false;
+
 function genAdvice() {
-  button.disabled = true;
+  if (userClicked) return;
+
+  userClicked = true;
+
   fetch('https://api.adviceslip.com/advice')
     .then((response) => response.json())
     .then((data) => {
@@ -24,7 +29,7 @@ function genAdvice() {
       console.error('Error generating advice:', error);
     })
     .finally(() => {
-      button.disabled = false;
+      userClicked = false;
     });
 }
 
