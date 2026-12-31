@@ -10,6 +10,7 @@
     --blue-600: hsl(217, 19%, 38%);
     --blue-900: hsl(217, 19%, 24%);
     --blue-950: hsl(218, 23%, 16%);
+    --space-md: 1.5625rem;
 }
 
 .container {
@@ -22,34 +23,40 @@
 }
 
 main {
-    width: 500px;
+    width: 31.25rem;
     max-width: 80%;
     margin: auto;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 25px;
+    gap: var(--space-md);
     background: var(--blue-900);
-    border-radius: 15px;
-    padding: 25px;
-    padding-bottom: 70px;
+    border-radius: 0.9375rem;
+    padding: var(--space-md);
+    padding-block-end: 70px;
     position: relative;
 }
 
 h1 {
     color: var(--green-300);
-    font-size: 16px;
+    font-size: 1rem;
     text-transform: uppercase;
-    letter-spacing: 5px;
+    letter-spacing: 0.25rem;
 }
 
-p {
-    font-size: 28px;
+.advice {
+    font-size: 1.75rem;
     color: var(--blue-200);
     font-weight: 800;
     text-align: center;
-    padding-block-end: 20px;
+    padding-block-end: 1.25rem;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.advice.fade-out {
+    opacity: 0;
+    transform: translateY(0.3125rem);
 }
 
 .divider {
@@ -57,23 +64,40 @@ p {
     background-repeat: no-repeat;
     background-size: contain;
     background-position: center;
-    width: 100%;
-    height: 16px;
+    width: 95%;
+    height: 1rem;
 }
 
 button {
     background-color: var(--green-300);
     border-radius: 50%;
-    padding: 20px;
+    padding: 1.25rem;
     border: none;
     outline: none;
     top: 90%;
     position: absolute;
     cursor: pointer;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
-button:hover {
-    box-shadow: 0 0 25px var(--green-300);
+button:hover{
+    box-shadow: 0 0 var(--space-md) var(--green-300);
+    transform: scale(1.1);
+    animation: spin 5s linear infinite;
+}
+
+button:hover.stop-spin {
+    animation: none;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+    
 }
 
 button:disabled {
@@ -83,6 +107,6 @@ button:disabled {
 
 @media screen and (max-width: 375px) {
     p {
-        font-size: 20px;
+        font-size: 1.25rem;
     }
 }

@@ -1,5 +1,6 @@
 const adviceId = document.querySelector('#advice-num span');
-const advice = document.querySelector('#advice span');
+const advice = document.querySelector('#advice');
+const adviceText = document.querySelector('#advice span');
 const button = document.querySelector('button');
 
 function genAdvice() {
@@ -10,8 +11,14 @@ function genAdvice() {
       console.log(data);
       console.log(data.slip.advice);
       console.log(data.slip.id);
-      adviceId.textContent = data.slip.id;
-      advice.textContent = data.slip.advice;
+      advice.classList.add('fade-out');
+
+      setTimeout(() => {
+        adviceId.textContent = data.slip.id;
+        adviceText.textContent = data.slip.advice;
+
+        advice.classList.remove('fade-out');
+      }, 300);
     })
     .catch((error) => {
       console.error('Error generating advice:', error);
@@ -21,6 +28,13 @@ function genAdvice() {
     });
 }
 
-button.addEventListener('click', genAdvice);
+button.addEventListener('click', () => {
+  genAdvice();
+  button.classList.add('stop-spin');
+});
+
+button.addEventListener('mouseleave', () => {
+  button.classList.remove('stop-spin');
+});
 
 genAdvice();
