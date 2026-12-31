@@ -30,13 +30,18 @@ function genAdvice() {
     });
 }
 
+let spinTimeOut;
+
 button.addEventListener('click', () => {
   genAdvice();
-  button.classList.add('stop-spin');
-});
 
-button.addEventListener('mouseleave', () => {
-  button.classList.remove('stop-spin');
+  button.classList.add('stop-spin');
+
+  clearTimeout(spinTimeOut);
+
+  spinTimeOut = setTimeout(() => {
+    button.classList.remove('stop-spin');
+  }, 2000);
 });
 
 genAdvice();
